@@ -1,5 +1,6 @@
 import pygame
 import os
+from subprocess import Popen, PIPE, check_output
 
 def runPyGame():
     pygame.init()
@@ -24,6 +25,8 @@ def runPyGame():
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
                 mouseLoc = event.pos
+                mouseX = mouseLoc[0]
+                mouseY = mouseLoc[1]
 
 
         screen.blit(mandelbrot_image, (0, 0))
