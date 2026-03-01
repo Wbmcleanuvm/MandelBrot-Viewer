@@ -26,6 +26,9 @@ int main()
 {
     const int width{1000};
     const int height{1000};
+    double xCord{1.0};
+    double yCord{1.0};
+    double zoom{4.0};
 
     const int maxIterations{100};
     int iterations{0};
@@ -43,8 +46,8 @@ int main()
             iterations = 0;
 
             // Set screen to center of complex plane
-            double realX = (x - width / 2.0) * 4.0 / width; // Coordinate * Zoom
-            double realY = (y - height / 2.0) * 4.0 / height;
+            double realX = (x - width / 1.0 + (xCord)) * zoom / width; // Coordinate * Zoom
+            double realY = (y - height / 1.0 + (yCord)) * zoom / height;
 
             // double testX = (realX / 4);
             // double testY = (realY / 4);
