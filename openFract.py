@@ -3,7 +3,7 @@ import os
 
 
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+screen = pygame.display.set_mode((1000, 1000))
 # Define the path to your PPM file
 ppm_file_path = os.path.join('mandelbrotOutput.ppm')
 # Load the PPM image into a Surface object
