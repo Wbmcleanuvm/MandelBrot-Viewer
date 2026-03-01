@@ -43,7 +43,7 @@ int main()
             iterations = 0;
 
             // Set screen to center of complex plane
-            double realX = (x - width / 2.0) * 4.0 / width;
+            double realX = (x - width / 2.0) * 4.0 / width; // Coordinate * Zoom
             double realY = (y - height / 2.0) * 4.0 / height;
 
             // double testX = (realX / 4);
