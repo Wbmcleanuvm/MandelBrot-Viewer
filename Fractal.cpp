@@ -25,13 +25,15 @@ std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c,
 int main(int argc, char* argv[])
 {
     //double mouseX =
+    double moveX = std::stod(argv[1]);
     double mouseY = std::stod(argv[2]);
+    double zoom = std::stod(argv[3]);
     const int width{1000};
     const int height{1000};
-    double moveX = std::stod(argv[1]);
+
     double moveY{};
 
-    double zoom{4.0};
+    //double zoom{1};
 
     const int maxIterations{100};
     int iterations{0};
