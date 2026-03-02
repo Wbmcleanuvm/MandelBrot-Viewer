@@ -28,9 +28,9 @@ int main(int argc, char* argv[])
     double mouseY = std::stod(argv[2]);
     const int width{1000};
     const int height{1000};
-    double xCord{(mouseX / 1000) * 2} ; // 0.0 - 2.0 / 1.0 is Origin
-    //double yCord{(mouseY / 1000) * 2}; // 0.0 - 2.0 / 1.0 is Origin
-    double yCord{1.0};
+    double moveX{};
+    double moveY{};
+
     double zoom{4.0};
 
     const int maxIterations{100};
@@ -41,6 +41,26 @@ int main(int argc, char* argv[])
     fprintf(f, "%d %d\n", width, height);
     fprintf(f, "255\n");
 
+    if (mouseX > 500)
+    {
+        moveX += 0.55;
+        std::cout << "Move Right" << std::endl;
+        std::cout << "moveX:" << moveX << std::endl;
+    } else if (mouseX < 500)
+    {
+        moveX += -0.55;
+        std::cout << "Move Left" << std::endl;
+        std::cout << "moveX:" << moveX << std::endl;
+    } else {moveX += 0.0;}
+
+    if (mouseY > 500)
+    {
+        moveY += 0.25;
+    } else if (mouseY < 500)
+    {
+        moveY += -0.25;
+    } else {moveY += 0.0;}
+
     for (int y = 0; y < height; y++) 
     {
         for (int x = 0; x < width; x++) 
@@ -48,8 +68,8 @@ int main(int argc, char* argv[])
             iterations = 0;
 
             // Set screen to center of complex plane
-            double realX = (x - width / (1.0 + xCord)) * zoom / width; // Coordinate * Zoom
-            double realY = (y - height / (1.0 +  yCord)) * zoom / height;
+            double realX = (x - width / 2.0 + moveX) * zoom / width; // Coordinate * Zoom
+            double realY = (y - height / 2.0) * zoom / height;
 
             // double testX = (realX / 4);
             // double testY = (realY / 4);

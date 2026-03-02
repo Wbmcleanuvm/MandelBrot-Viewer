@@ -7,10 +7,11 @@ from subprocess import Popen, PIPE, check_output
 def runCpp(mouseLoc):
     # Create a.exe (Windows implementation)
     #subprocess.check_output("g++ -std=c++17 Fractal.cpp",stdin=None,stderr=subprocess.STDOUT,shell=True)
+    Popen(f'a.exe {mouseLoc[0]} {mouseLoc[1]}', shell=True, )
 
-    if platform.system() == 'Windows':
+    #if platform.system() == 'Windows':
         #sends mouseX and mouseY respectively
-        Popen(f'a.exe {mouseLoc[0]} {mouseLoc[1]}', shell=True, )
+
 
 def runPyGame():
     pygame.init()
@@ -28,22 +29,28 @@ def runPyGame():
         print(f"Error loading image: {e}")
 
     # ... you can now use image_surface in your game loop
+    newFrame = False
     running = True
     while running:
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                running = False
-            if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.type == pygame.MOUSEBUTTONUP:
                 mouseLoc = event.pos
+                runCpp(mouseLoc)
                 print(f"x:{mouseLoc[0]}? y:{mouseLoc[1]}?")
                 #send x and y cord to cpp
-                runCpp(mouseLoc)
-                #rerender mandelbrot if computation is done
-                try:
-                    mandelbrot_image = pygame.image.load(ppm_file_path)
-                    mandelbrot_image = mandelbrot_image.convert()
-                except FileNotFoundError:
-                    print(f"New Image being processed")
+                newFrame = True
+            if event.type == pygame.QUIT:
+                running = False
+
+        #rerender mandelbrot if computation is done
+        if newFrame:
+            try:
+                mandelbrot_image = pygame.image.load(ppm_file_path)
+                mandelbrot_image = mandelbrot_image.convert()
+                newFrame = False
+            except FileNotFoundError:
+                pass
+                # print(f"New Image being processed")
 
         screen.blit(mandelbrot_image, (0, 0))
 
