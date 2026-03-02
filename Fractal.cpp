@@ -26,12 +26,11 @@ int main(int argc, char* argv[])
 {
     //double mouseX =
     double moveX = std::stod(argv[1]);
-    double mouseY = std::stod(argv[2]);
+    double moveY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
     const int width{1000};
     const int height{1000};
 
-    double moveY{};
 
     //double zoom{1};
 
@@ -73,7 +72,7 @@ int main(int argc, char* argv[])
 
             // Set screen to center of complex plane
             double realX = (x - width / 1.0 + moveX) * zoom / width; // Coordinate * Zoom
-            double realY = (y - height / 2.0) * zoom / height;
+            double realY = (y - height / 1.0 + moveY) * zoom / height;
 
             // double testX = (realX / 4);
             // double testY = (realY / 4);
