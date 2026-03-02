@@ -10,7 +10,7 @@ def runCpp(mouseLoc):
 
     if platform.system() == 'Windows':
         #sends mouseX and mouseY respectively
-        Popen(f'a.exe {mouseLoc[0]} {mouseLoc[1]}', shell=True)
+        Popen(f'a.exe {mouseLoc[0]} {mouseLoc[1]}', shell=True, )
 
 def runPyGame():
     pygame.init()
@@ -35,10 +35,11 @@ def runPyGame():
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
                 mouseLoc = event.pos
+                #send x and y cord to cpp
                 runCpp(mouseLoc)
-
-
-
+                #rerender mandelbrot
+                mandelbrot_image = pygame.image.load(ppm_file_path)
+                mandelbrot_image = mandelbrot_image.convert()
         screen.blit(mandelbrot_image, (0, 0))
 
         pygame.display.flip()
