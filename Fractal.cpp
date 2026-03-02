@@ -24,11 +24,11 @@ std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c,
 
 int main(int argc, char* argv[])
 {
-    double mouseX = std::stod(argv[1]);
+    //double mouseX =
     double mouseY = std::stod(argv[2]);
     const int width{1000};
     const int height{1000};
-    double moveX{};
+    double moveX = std::stod(argv[1]);
     double moveY{};
 
     double zoom{4.0};
@@ -41,6 +41,7 @@ int main(int argc, char* argv[])
     fprintf(f, "%d %d\n", width, height);
     fprintf(f, "255\n");
 
+    /*
     if (mouseX > 500)
     {
         moveX += 0.55;
@@ -60,6 +61,7 @@ int main(int argc, char* argv[])
     {
         moveY += -0.25;
     } else {moveY += 0.0;}
+    */
 
     for (int y = 0; y < height; y++) 
     {
@@ -68,7 +70,7 @@ int main(int argc, char* argv[])
             iterations = 0;
 
             // Set screen to center of complex plane
-            double realX = (x - width / 2.0 + moveX) * zoom / width; // Coordinate * Zoom
+            double realX = (x - width / 1.0 + moveX) * zoom / width; // Coordinate * Zoom
             double realY = (y - height / 2.0) * zoom / height;
 
             // double testX = (realX / 4);
