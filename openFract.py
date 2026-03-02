@@ -4,17 +4,10 @@ import platform
 import subprocess
 from subprocess import Popen, PIPE, check_output
 
-def runCpp(mouseLoc, moveX, zoom):
+def runCpp(moveX, moveY, zoom):
     # Create a.exe (Windows implementation)
     #subprocess.check_output("g++ -std=c++17 Fractal.cpp",stdin=None,stderr=subprocess.STDOUT,shell=True)
-    if (mouseLoc[0] > 500):
-        moveX += 5
-    elif mouseLoc[0] < 500:
-        moveX += -5
-    else:
-        moveX += 0.0
-    Popen(f'a.exe {moveX} {mouseLoc[1]} {zoom}', shell=True)
-    return moveX
+    Popen(f'a.exe {moveX} {moveY} {zoom}', shell=True)
 
     #if platform.system() == 'Windows':
         #sends mouseX and mouseY respectively
@@ -35,29 +28,38 @@ def runPyGame():
 
     except pygame.error as e:
         print(f"Error loading image: {e}")
-
+    moveY = 0.0
     moveX = 0.0
     zoom = 4.0
     newFrame = False
     running = True
     while running:
         for event in pygame.event.get():
-            if event.type == pygame.MOUSEBUTTONUP:
-                mouseLoc = event.pos
-                moveX = runCpp(mouseLoc, moveX,zoom)
-                #print(f"x:{mouseLoc[0]}? y:{mouseLoc[1]}?")
-                print(moveX)
-                #send x and y cord to cpp
-                newFrame = True
+            if event.type == pygame.QUIT:
+                running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_z:
-                    moveX = runCpp(mouseLoc, moveX,zoom)
                     zoom -= .25
                     print(zoom)
                     newFrame = True
-        if event.type == pygame.QUIT:
-                running = False
-
+                if event.key == pygame.K_RIGHT:
+                    print("Right arrow key pressed")
+                    moveX += 5
+                    newFrame = True
+                if event.key == pygame.K_LEFT:
+                    print("Left arrow key pressed")
+                    moveX += -5
+                    newFrame = True
+                if event.key == pygame.K_UP:
+                    print("UP arrow key pressed")
+                    moveY += -5
+                    newFrame = True
+                if event.key == pygame.K_DOWN:
+                    print("DOWN arrow key pressed")
+                    moveY += 5
+                    newFrame = True
+                if newFrame:
+                    runCpp(moveX,moveY, zoom)
         #rerender mandelbrot if computation is done
         if newFrame:
             try:
