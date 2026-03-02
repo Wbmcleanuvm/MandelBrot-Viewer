@@ -1,6 +1,16 @@
 import pygame
 import os
+import platform
+import subprocess
 from subprocess import Popen, PIPE, check_output
+
+def runCpp(mouseLoc):
+    # Create a.exe (Windows implementation)
+    #subprocess.check_output("g++ -std=c++17 Fractal.cpp",stdin=None,stderr=subprocess.STDOUT,shell=True)
+
+    if platform.system() == 'Windows':
+        #sends mouseX and mouseY respectively
+        Popen(f'a.exe {mouseLoc[0]} {mouseLoc[1]}', shell=True)
 
 def runPyGame():
     pygame.init()
@@ -25,15 +35,13 @@ def runPyGame():
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
                 mouseLoc = event.pos
-                mouseX = mouseLoc[0]
-                mouseY = mouseLoc[1]
+                runCpp(mouseLoc)
+
 
 
         screen.blit(mandelbrot_image, (0, 0))
 
         pygame.display.flip()
-
-
     pygame.quit()
 
 
