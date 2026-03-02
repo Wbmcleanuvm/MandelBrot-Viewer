@@ -35,11 +35,16 @@ def runPyGame():
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
                 mouseLoc = event.pos
+                print(f"x:{mouseLoc[0]}? y:{mouseLoc[1]}?")
                 #send x and y cord to cpp
                 runCpp(mouseLoc)
-                #rerender mandelbrot
-                mandelbrot_image = pygame.image.load(ppm_file_path)
-                mandelbrot_image = mandelbrot_image.convert()
+                #rerender mandelbrot if computation is done
+                try:
+                    mandelbrot_image = pygame.image.load(ppm_file_path)
+                    mandelbrot_image = mandelbrot_image.convert()
+                except FileNotFoundError:
+                    print(f"New Image being processed")
+
         screen.blit(mandelbrot_image, (0, 0))
 
         pygame.display.flip()

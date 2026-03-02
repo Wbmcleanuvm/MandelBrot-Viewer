@@ -29,7 +29,8 @@ int main(int argc, char* argv[])
     const int width{1000};
     const int height{1000};
     double xCord{(mouseX / 1000) * 2} ; // 0.0 - 2.0 / 1.0 is Origin
-    double yCord{(mouseY / 1000) * 2}; // 0.0 - 2.0 / 1.0 is Origin
+    //double yCord{(mouseY / 1000) * 2}; // 0.0 - 2.0 / 1.0 is Origin
+    double yCord{1.0};
     double zoom{4.0};
 
     const int maxIterations{100};
