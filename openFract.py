@@ -16,30 +16,37 @@ def runCpp(moveX, moveY, zoom):
 def runPyGame():
     pygame.init()
     subprocess.check_output("g++ -std=c++17 Fractal.cpp",stdin=None,stderr=subprocess.STDOUT,shell=True)
-    screen = pygame.display.set_mode((1000, 1000))
+    screen = pygame.display.set_mode((500, 500))
     # Define the path to your PPM file
-    ppm_file_path = os.path.join('mandelbrotOutput.ppm')
-    # Load the PPM image into a Surface object
-    try:
-        #load image from ppm
-        mandelbrot_image = pygame.image.load(ppm_file_path)
-        #converts to pygame.surface object
-        mandelbrot_image = mandelbrot_image.convert()
 
-    except pygame.error as e:
-        print(f"Error loading image: {e}")
     moveY = 0.0
     moveX = 0.0
     zoom = 4.0
     newFrame = False
     running = True
+
+    runCpp(moveX,moveY, zoom)
+    ppm_file_path = os.path.join('mandelbrotOutput.ppm')
+    # Load the PPM image into a Surface object
+    try:
+        #load image from ppm
+        mandelbrot_image = pygame.image.load(ppm_file_path).convert()
+        #converts to pygame.surface object
+
+    except pygame.error as e:
+        print(f"Error loading image: {e}")
+
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_z:
-                    zoom -= .25
+                    zoom = zoom / 1.25
+                    print(zoom)
+                    newFrame = True
+                if event.key == pygame.K_x:
+                    zoom = zoom * 1.25
                     print(zoom)
                     newFrame = True
                 if event.key == pygame.K_RIGHT:
@@ -63,8 +70,7 @@ def runPyGame():
         #rerender mandelbrot if computation is done
         if newFrame:
             try:
-                mandelbrot_image = pygame.image.load(ppm_file_path)
-                mandelbrot_image = mandelbrot_image.convert()
+                mandelbrot_image = pygame.image.load(ppm_file_path).convert()
                 newFrame = False
             except FileNotFoundError:
                 pass

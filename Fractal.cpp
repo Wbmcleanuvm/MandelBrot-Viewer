@@ -5,36 +5,21 @@
 using namespace std;
 
 // Original mandelBrot
-std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c, FILE *f) 
+std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c, FILE *f)
 {
     return z * z + c;
 }
 
-// Another cool fractal
-std::complex<double> mandelBrot2(std::complex<double> z, std::complex<double> c, FILE *f) 
-{
-    return std::pow(z, 5) + c;
-}
-
-// This one doesn't work
-std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c, FILE *f) 
-{
-    return z - (std::pow((z - 1.0), 3)/(3.0 * std::pow(z, 2))) + c;
-}
-
 int main(int argc, char* argv[])
 {
-    //double mouseX =
     double moveX = std::stod(argv[1]);
     double moveY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
-    const int width{1000};
-    const int height{1000};
+    const int width{500};
+    const int height{500};
+    //double zoom{};
 
-
-    //double zoom{1};
-
-    const int maxIterations{100};
+    const int maxIterations{50};
     int iterations{0};
     FILE *f = fopen("mandelbrotOutput.ppm", "wb");
     
@@ -42,51 +27,24 @@ int main(int argc, char* argv[])
     fprintf(f, "%d %d\n", width, height);
     fprintf(f, "255\n");
 
-    /*
-    if (mouseX > 500)
-    {
-        moveX += 0.55;
-        std::cout << "Move Right" << std::endl;
-        std::cout << "moveX:" << moveX << std::endl;
-    } else if (mouseX < 500)
-    {
-        moveX += -0.55;
-        std::cout << "Move Left" << std::endl;
-        std::cout << "moveX:" << moveX << std::endl;
-    } else {moveX += 0.0;}
-
-    if (mouseY > 500)
-    {
-        moveY += 0.25;
-    } else if (mouseY < 500)
-    {
-        moveY += -0.25;
-    } else {moveY += 0.0;}
-    */
-
     for (int y = 0; y < height; y++) 
     {
         for (int x = 0; x < width; x++) 
         {
             iterations = 0;
 
-            // Set screen to center of complex plane
-            double realX = (x - width / 1.0 + moveX) * zoom / width; // Coordinate * Zoom
-            double realY = (y - height / 1.0 + moveY) * zoom / height;
 
-            // double testX = (realX / 4);
-            // double testY = (realY / 4);
+            double realX = (x - width / 2.0 + moveX) * zoom / width; // Coordinate * Zoom
+            double realY = (y - height / 2.0 + moveY) * zoom / height;
 
-            // realX = testX;
-            // realY = testY;
-            
+
             // Let C = the coordinate for each pixel in the complex plane
             std::complex<double> c(realX, realY);
             // Let Z = a empty complex number that you will use recursively
             std::complex<double> z(0.0, 0.0);
 
             // While the result of our complex equation z is less than 2, therefore still a stable number in the madelbrot set
-            while (abs(z) <= 2 && iterations < maxIterations) 
+            while (abs(z) <= 2 && iterations < maxIterations)
             {
                 z = mandelBrot(z, c, f);
 
@@ -114,4 +72,16 @@ int main(int argc, char* argv[])
     fclose(f);
         
     return 0;
+}
+
+// Another cool fractal
+std::complex<double> mandelBrot2(std::complex<double> z, std::complex<double> c, FILE *f)
+{
+    return std::pow(z, 5) + c;
+}
+
+// This one doesn't work
+std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c, FILE *f)
+{
+    return z - (std::pow((z - 1.0), 3)/(3.0 * std::pow(z, 2))) + c;
 }
