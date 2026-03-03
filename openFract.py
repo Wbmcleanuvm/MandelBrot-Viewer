@@ -31,6 +31,7 @@ def runPyGame():
     try:
         #load image from ppm
         mandelbrot_image = pygame.image.load(ppm_file_path).convert()
+        screen.blit(mandelbrot_image, (0, 0))
         #converts to pygame.surface object
 
     except pygame.error as e:
@@ -68,16 +69,13 @@ def runPyGame():
                     newFrame = True
                 if newFrame:
                     runCpp(moveX,moveY, zoom)
-        #rerender mandelbrot if computation is done
-        if newFrame:
-            try:
-                mandelbrot_image = pygame.image.load(ppm_file_path).convert()
-                newFrame = False
-            except FileNotFoundError:
-                pass
-                # print(f"New Image being processed")
+                    newFrame = False
+                    try:
+                        mandelbrot_image = pygame.image.load(ppm_file_path).convert()
+                    except FileNotFoundError:
+                        pass
+                    screen.blit(mandelbrot_image, (0, 0))
 
-        screen.blit(mandelbrot_image, (0, 0))
 
         pygame.display.flip()
     pygame.quit()

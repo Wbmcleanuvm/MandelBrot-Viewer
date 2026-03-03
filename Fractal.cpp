@@ -10,6 +10,8 @@ int main(int argc, char* argv[])
     double realX = std::stod(argv[1]);
     double realY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
+    double startX = -0.75;
+    double startY = 0.0;
     const int width{500};
     const int height{500};
     //double zoom{};
@@ -28,8 +30,8 @@ int main(int argc, char* argv[])
         {
             iterations = 0;
 
-            double cX = realX + (x - width / 2.0) * zoom; // Coordinate * Zoom
-            double cY = realY - (y - height / 2.0) * zoom;
+            double cX = startX + realX + (x - width / 2.0) * zoom; // Coordinate * Zoom
+            double cY = startY + realY - (y - height / 2.0) * zoom;
             
             double zX = 0.0;
             double zY = 0.0;
