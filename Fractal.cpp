@@ -4,16 +4,11 @@
 
 using namespace std;
 
-// Original mandelBrot
-std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c, FILE *f)
-{
-    return z * z + c;
-}
 
 int main(int argc, char* argv[])
 {
-    double moveX = std::stod(argv[1]);
-    double moveY = std::stod(argv[2]);
+    double realX = std::stod(argv[1]);
+    double realY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
     const int width{500};
     const int height{500};
@@ -33,20 +28,18 @@ int main(int argc, char* argv[])
         {
             iterations = 0;
 
+            double cX = realX + (x - width / 2.0) * zoom; // Coordinate * Zoom
+            double cY = realY - (y - height / 2.0) * zoom;
+            
+            double zX = 0.0;
+            double zY = 0.0;
 
-            double realX = (x - width / 2.0 + moveX) * zoom / width; // Coordinate * Zoom
-            double realY = (y - height / 2.0 + moveY) * zoom / height;
-
-
-            // Let C = the coordinate for each pixel in the complex plane
-            std::complex<double> c(realX, realY);
-            // Let Z = a empty complex number that you will use recursively
-            std::complex<double> z(0.0, 0.0);
-
-            // While the result of our complex equation z is less than 2, therefore still a stable number in the madelbrot set
-            while (abs(z) <= 2 && iterations < maxIterations)
+            // While the result of our complex equation z is less than 4, therefore still a stable number in the madelbrot set
+            while ((zX * zX + zY * zY) <= 4 && iterations < maxIterations)
             {
-                z = mandelBrot(z, c, f);
+                double temp = zX * zX - zY * zY + cX;
+                zY = 2*zX*zY + cY;
+                zX = temp;
 
                 iterations += 1;
             }
@@ -72,6 +65,12 @@ int main(int argc, char* argv[])
     fclose(f);
         
     return 0;
+}
+
+// Original mandelBrot
+std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c)
+{
+    return z * z + c;
 }
 
 // Another cool fractal

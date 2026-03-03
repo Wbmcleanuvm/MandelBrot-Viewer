@@ -21,7 +21,7 @@ def runPyGame():
 
     moveY = 0.0
     moveX = 0.0
-    zoom = 4.0
+    zoom = 0.005
     newFrame = False
     running = True
 
@@ -42,28 +42,29 @@ def runPyGame():
                 running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_z:
-                    zoom = zoom / 1.25
+                    zoom = zoom / 1.10
                     print(zoom)
                     newFrame = True
                 if event.key == pygame.K_x:
-                    zoom = zoom * 1.25
+                    zoom = zoom * 1.10
                     print(zoom)
                     newFrame = True
                 if event.key == pygame.K_RIGHT:
                     print("Right arrow key pressed")
-                    moveX += 10
+                    moveX += 0.05
+                    print(moveX)
                     newFrame = True
                 if event.key == pygame.K_LEFT:
                     print("Left arrow key pressed")
-                    moveX += -10
+                    moveX += -0.05
                     newFrame = True
                 if event.key == pygame.K_UP:
                     print("UP arrow key pressed")
-                    moveY += -10
+                    moveY += 0.05
                     newFrame = True
                 if event.key == pygame.K_DOWN:
                     print("DOWN arrow key pressed")
-                    moveY += 10
+                    moveY += -0.05
                     newFrame = True
                 if newFrame:
                     runCpp(moveX,moveY, zoom)
