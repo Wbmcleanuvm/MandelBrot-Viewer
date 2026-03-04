@@ -3,42 +3,41 @@
 #include <complex>
 #include <thread>
 #include <string>
+#include "combine.h"
 
 using namespace std;
 
 // Original mandelBrot
 std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c);
 
-void drawMandelBrot(int width ,int height,double moveX,double moveY, double zoom, int wanted_width, int wanted_height,int startX, int startY, int opFile);
-
+void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height,int startX, int startY, int opFile);
 
 
 int main(int argc, char* argv[])
 {
-    double moveX = std::stod(argv[1]);
+    double panX = std::stod(argv[1]);
     double moveY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
-    const int width{1000};
-    const int height{1000};
-    //double zoom{};
 
-    const int maxIterations{100};
-    int iterations{0};
-    cout << "Outside the thread!";
+    //double zoom{};
     //thread 1
-    thread tOne(drawMandelBrot,width, height, moveX, moveY,zoom,500,1000,0,0,1);
+    thread tOne(drawMandelBrot, panX, moveY,zoom,500,1000,0,0,1);
     tOne.detach();
-    _sleep(500);
-    thread tTwo(drawMandelBrot,width, height,moveX,moveY,zoom,500,1000,500,0,2);
+    _sleep(100);
+    thread tTwo(drawMandelBrot,panX,moveY,zoom,500,1000,500,0,2);
     tTwo.join();
+
+    //combinePPM("Thread1.ppm", "Thread2.ppm");
 
     return 0;
 }
 
-void drawMandelBrot(int width ,int height,double moveX,double moveY, double zoom, int wanted_width, int wanted_height, int startX, int startY, int opFile) {
+void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height, int startX, int startY, int opFile) {
     const int maxIterations{100};
-    std::cout << "Inside the thread!" + to_string(opFile);
-    int iterations{0};
+    int width = {1000};
+    int height = {1000};
+    int iterations = {0};
+
     const char* file;
     if (opFile == 1) {
         file = "Thread1.ppm";
@@ -56,25 +55,10 @@ void drawMandelBrot(int width ,int height,double moveX,double moveY, double zoom
         {
             iterations = 0;
 
-            double realX = (x - width / 2.0 + moveX) * zoom / width; // Coordinate * Zoom
-            double realY = (y - height / 2.0 + moveY) * zoom / height;
-
-            // Let C = the coordinate for each pixel in the complex plane
-            std::complex<double> c(realX, realY);
-            // Let Z = a empty complex number that you will use recursively
-            std::complex<double> z(0.0, 0.0);
-
-            // While the result of our complex equation z is less than 2, therefore still a stable number in the madelbrot set
-            while (abs(z) <= 2 && iterations < maxIterations)
-            {
-                z = mandelBrot(z, c);
-
-                iterations += 1;
-            }
-
-            /*
-            double cX = startX + realX + (x - width / 2.0) * zoom; // Coordinate * Zoom
-            double cY = startY + realY - (y - height / 2.0) * zoom;
+            double originX = -.075;
+            double originY = 0.0;
+            double cX = originX + panX + (x - width / 2.0) * zoom; // Coordinate * Zoom
+            double cY = originY + panY - (y - height / 2.0) * zoom;
 
             double zX = 0.0;
             double zY = 0.0;
@@ -88,8 +72,6 @@ void drawMandelBrot(int width ,int height,double moveX,double moveY, double zoom
 
                 iterations += 1;
             }
-            */
-
 
             // if iterations reach maxIterations then color pixel black, this is apart of the mandelbrot set
             unsigned char color;

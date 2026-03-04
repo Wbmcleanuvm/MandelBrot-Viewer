@@ -21,12 +21,12 @@ def runPyGame():
 
     moveY = 0.0
     moveX = 0.0
-    zoom = 4.0
+    zoom = .005
     newFrame = False
     running = True
 
     runCpp(moveX,moveY, zoom)
-    ppm_file_path = os.path.join('mandelbrotOutput.ppm')
+    ppm_file_path = os.path.join('Thread2.ppm')
     # Load the PPM image into a Surface object
     try:
         #load image from ppm
@@ -42,28 +42,28 @@ def runPyGame():
                 running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_z:
-                    zoom = zoom / 1.25
+                    zoom = zoom / 1.10
                     print(zoom)
                     newFrame = True
                 if event.key == pygame.K_x:
-                    zoom = zoom * 1.25
+                    zoom = zoom * 1.10
                     print(zoom)
                     newFrame = True
                 if event.key == pygame.K_RIGHT:
                     print("Right arrow key pressed")
-                    moveX += 10
+                    moveX += .05
                     newFrame = True
                 if event.key == pygame.K_LEFT:
                     print("Left arrow key pressed")
-                    moveX += -10
+                    moveX += -.05
                     newFrame = True
                 if event.key == pygame.K_UP:
                     print("UP arrow key pressed")
-                    moveY += -10
+                    moveY += .05
                     newFrame = True
                 if event.key == pygame.K_DOWN:
                     print("DOWN arrow key pressed")
-                    moveY += 10
+                    moveY += -0.05
                     newFrame = True
                 if newFrame:
                     runCpp(moveX,moveY, zoom)
