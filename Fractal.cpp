@@ -3,7 +3,7 @@
 #include <complex>
 #include <thread>
 #include <string>
-#include "combine.h"
+#include "combine.cpp"
 
 using namespace std;
 
@@ -14,26 +14,32 @@ void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int 
 
 
 int main(int argc, char* argv[])
+//int main()
 {
     double panX = std::stod(argv[1]);
-    double moveY = std::stod(argv[2]);
+    double panY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
+    /*
+    double panY = 0.0;
+    double panX = 0.0;
+    double zoom = .005;
+    */
 
     //double zoom{};
     //thread 1
-    thread tOne(drawMandelBrot, panX, moveY,zoom,500,1000,0,0,1);
+    thread tOne(drawMandelBrot, panX, panY,zoom,500,1000,0,0,1);
     tOne.detach();
-    _sleep(100);
-    thread tTwo(drawMandelBrot,panX,moveY,zoom,500,1000,500,0,2);
+    _sleep(500);
+    thread tTwo(drawMandelBrot,panX,panY,zoom,500,1000,500,0,2);
     tTwo.join();
 
-    //combinePPM("Thread1.ppm", "Thread2.ppm");
+    combinePPM("Thread1.ppm", "Thread2.ppm");
 
     return 0;
 }
 
 void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height, int startX, int startY, int opFile) {
-    const int maxIterations{100};
+    const int maxIterations{1000};
     int width = {1000};
     int height = {1000};
     int iterations = {0};
@@ -91,7 +97,7 @@ void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int 
         }
     }
     fclose(f);
-    cout << "finished writing" + to_string(opFile);
+    cout << "finished writing" + to_string(opFile) << endl;
 
 }
 

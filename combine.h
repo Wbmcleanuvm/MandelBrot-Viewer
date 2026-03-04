@@ -6,7 +6,7 @@
 #ifndef M3OEP_ZTAYLOR4_WBMCLEANUVM_COMBINE_H
 #define M3OEP_ZTAYLOR4_WBMCLEANUVM_COMBINE_H
 
-struct Pixel { unsigned char r, g, b; };
+struct Pixel;
 
 bool readPPM(const std::string& filename, int& w, int& h, std::vector<Pixel>& pixels);
 

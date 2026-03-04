@@ -2,9 +2,9 @@
 #include <fstream>
 #include <vector>
 #include <string>
+#include "combine.h"
 
 struct Pixel { unsigned char r, g, b; };
-
 // reads ppm
 bool readPPM(const std::string& filename, int& w, int& h, std::vector<Pixel>& pixels) {
     std::ifstream f(filename, std::ios::binary);

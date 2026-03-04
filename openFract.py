@@ -26,7 +26,7 @@ def runPyGame():
     running = True
 
     runCpp(moveX,moveY, zoom)
-    ppm_file_path = os.path.join('Thread2.ppm')
+    ppm_file_path = os.path.join('mandelbrotOutput.ppm')
     # Load the PPM image into a Surface object
     try:
         #load image from ppm
