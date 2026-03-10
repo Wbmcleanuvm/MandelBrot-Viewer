@@ -4,19 +4,19 @@
 
 using namespace std;
 
+// double Move(int m, double distance, double initialZoom, double zoom);
 
 int main(int argc, char* argv[])
 {
-    double realX = std::stod(argv[1]);
-    double realY = std::stod(argv[2]);
+    double moveX = std::stod(argv[1]);
+    double moveY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
-    double startX = -0.75;
-    double startY = 0.0;
+    double startX{-0.75};
+    double startY{0.0};
     const int width{500};
     const int height{500};
-    //double zoom{};
 
-    const int maxIterations{50};
+    const int maxIterations{100};
     int iterations{0};
     FILE *f = fopen("mandelbrotOutput.ppm", "wb");
     
@@ -30,8 +30,8 @@ int main(int argc, char* argv[])
         {
             iterations = 0;
 
-            double cX = startX + realX + (x - width / 2.0) * zoom; // Coordinate * Zoom
-            double cY = startY + realY - (y - height / 2.0) * zoom;
+            double cX = startX + moveX + (x - width / 2.0) * zoom; // Coordinate * Zoom
+            double cY = startY + moveY - (y - height / 2.0) * zoom;
             
             double zX = 0.0;
             double zY = 0.0;
@@ -56,10 +56,10 @@ int main(int argc, char* argv[])
             }
             else // compute gradient of color for how long it was stable in the bounds of the mandelbrot set
             {
-                color = (unsigned char)(255 * iterations / maxIterations);
+                color = (unsigned char)(255 * (iterations) / maxIterations);
                 fputc((color), f);      // Red
                 fputc((color), f);      // Green  
-                fputc((color + 100), f);      // Blue
+                fputc((color), f);      // Blue
             }
         }
     }
@@ -69,20 +69,20 @@ int main(int argc, char* argv[])
     return 0;
 }
 
-// Original mandelBrot
-std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c)
-{
-    return z * z + c;
-}
+// Original mandelBrot (Old code too slow)
+// std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c)
+// {
+//     return z * z + c;
+// }
 
-// Another cool fractal
-std::complex<double> mandelBrot2(std::complex<double> z, std::complex<double> c, FILE *f)
-{
-    return std::pow(z, 5) + c;
-}
+// // Another cool fractal
+// std::complex<double> mandelBrot2(std::complex<double> z, std::complex<double> c, FILE *f)
+// {
+//     return std::pow(z, 5) + c;
+// }
 
-// This one doesn't work
-std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c, FILE *f)
-{
-    return z - (std::pow((z - 1.0), 3)/(3.0 * std::pow(z, 2))) + c;
-}
+// // This one doesn't work
+// std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c, FILE *f)
+// {
+//     return z - (std::pow((z - 1.0), 3)/(3.0 * std::pow(z, 2))) + c;
+// }
