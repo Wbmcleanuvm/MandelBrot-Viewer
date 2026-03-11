@@ -26,36 +26,38 @@ int main(int argc, char* argv[])
     */
 
     //double zoom{};
+    //1 = TOPLEFT; 2 = TOPRIGHT; 3 = BOTLEFT; 4 = BOTRIGHT
     //thread 1
-    thread tOne(drawMandelBrot, panX, panY,zoom,500,1000,0,0,1);
-    tOne.detach();
-    _sleep(500);
-    thread tTwo(drawMandelBrot,panX,panY,zoom,500,1000,500,0,2);
+    thread tOne(drawMandelBrot, panX, panY,zoom,500,500,0,0,1);
+    thread tTwo(drawMandelBrot,panX,panY,zoom,500,500,500,0,2);
+    thread tThree(drawMandelBrot,panX,panY,zoom,500,500,0,500,3);
+    thread tFour(drawMandelBrot,panX,panY,zoom,500,500,500,500,4);
+    tOne.join();
     tTwo.join();
+    tThree.join();
+    tFour.join();
 
-    combinePPM("Thread1.ppm", "Thread2.ppm");
+    combinePPM("Thread1.ppm", "Thread2.ppm","Thread3.ppm", "Thread4.ppm");
 
     return 0;
 }
 
 void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height, int startX, int startY, int opFile) {
-    const int maxIterations{1000};
+    const int maxIterations{100};
     int width = {1000};
     int height = {1000};
     int iterations = {0};
 
-    const char* file;
-    if (opFile == 1) {
-        file = "Thread1.ppm";
-    }else{
-        file = "Thread2.ppm";
-    }
+    string fStr  = "Thread" + to_string(opFile) + ".ppm";
+    const char* file = fStr.c_str();
+  
     FILE *f = fopen(file, "wb");
     fprintf(f, "P6\n");
     fprintf(f, "%d %d\n", wanted_width, wanted_height);
     fprintf(f, "255\n");
     int x_offset = startX + wanted_width;
-    for (int y = startY ; y < wanted_height; y++)
+    int y_offset = startY + wanted_height;
+    for (int y = startY ; y < y_offset; y++)
     {
         for (int x = startX; x < x_offset; x++)
         {
