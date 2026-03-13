@@ -39,7 +39,6 @@ def runPyGame():
         mandelbrot_image = pygame.image.load(ppm_file_path).convert()
         screen.blit(mandelbrot_image, (0, 0))
         #converts to pygame.surface object
-
     except pygame.error as e: 
         print(f"Error loading image: {e}")
 
@@ -50,12 +49,12 @@ def runPyGame():
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_z:
                     initialZoom = zoom
-                    zoom = abs(zoom / 1.10)
+                    zoom = abs(zoom / 1.25)
                     print(zoom)
                     newFrame = True
                 if event.key == pygame.K_x:
                     initialZoom = zoom
-                    zoom = abs(zoom * 1.10)
+                    zoom = abs(zoom * 1.25)
                     print(zoom)
                     newFrame = True
                 if event.key == pygame.K_RIGHT:
