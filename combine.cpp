@@ -2,7 +2,6 @@
 #include <fstream>
 #include <vector>
 #include <string>
-#include "combine.h"
 
 struct Pixel { unsigned char r, g, b; };
 // reads ppm
