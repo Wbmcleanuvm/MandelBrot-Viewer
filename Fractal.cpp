@@ -19,15 +19,9 @@ int main(int argc, char* argv[])
     double panX = std::stod(argv[1]);
     double panY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
-    /*
-    double panY = 0.0;
-    double panX = 0.0;
-    double zoom = .005;
-    */
 
-    //double zoom{};
+
     //1 = TOPLEFT; 2 = TOPRIGHT; 3 = BOTLEFT; 4 = BOTRIGHT
-    //thread 1
     thread tOne(drawMandelBrot, panX, panY,zoom,500,500,0,0,1);
     thread tTwo(drawMandelBrot,panX,panY,zoom,500,500,500,0,2);
     thread tThree(drawMandelBrot,panX,panY,zoom,500,500,0,500,3);
@@ -43,7 +37,7 @@ int main(int argc, char* argv[])
 }
 
 void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height, int startX, int startY, int opFile) {
-    const int maxIterations{100};
+    const int maxIterations{500};
     int width = {1000};
     int height = {1000};
     int iterations = {0};
@@ -78,6 +72,11 @@ void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int 
                 zY = 2*zX*zY + cY;
                 zX = temp;
 
+                // Burning Ship Fractal
+                // double temp = zX * zX - zY * zY + cX;
+                // zY = abs(2*zX*zY) + cY;
+                // zX = temp;
+
                 iterations += 1;
             }
 
@@ -103,19 +102,21 @@ void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int 
 
 }
 
-complex<double> mandelBrot(std::complex<double> z, std::complex<double> c)
-{
-    return z * z + c;
-}
+// These are innefficent and no longer needed
 
-// Another cool fractal
-complex<double> mandelBrot2(std::complex<double> z, std::complex<double> c, FILE *f)
-{
-    return std::pow(z, 5) + c;
-}
+// complex<double> mandelBrot(std::complex<double> z, std::complex<double> c)
+// {
+//     return z * z + c;
+// }
 
-// This one doesn't work
-std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c, FILE *f)
-{
-    return z - (std::pow((z - 1.0), 3)/(3.0 * std::pow(z, 2))) + c;
-}
+// // Another cool fractal
+// complex<double> mandelBrot2(std::complex<double> z, std::complex<double> c, FILE *f)
+// {
+//     return std::pow(z, 5) + c;
+// }
+
+// // This one doesn't work
+// std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c, FILE *f)
+// {
+//     return z - (std::pow((z - 1.0), 3)/(3.0 * std::pow(z, 2))) + c;
+// }
