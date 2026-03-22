@@ -6,11 +6,13 @@ from subprocess import Popen, PIPE, check_output
 
 def runCpp(moveX, moveY, zoom):
     # Create a.exe (Windows implementation)
-    #subprocess.check_output("g++ -std=c++17 Fractal.cpp",stdin=None,stderr=subprocess.STDOUT,shell=True)
-    Popen(f'a.exe {moveX} {moveY} {zoom}', shell=True)
+    process = Popen(f'a.exe {moveX} {moveY} {zoom}', shell=True, stdout=PIPE, stderr=PIPE)
+    stdout, stderr = process.communicate()  # waits for process to finish
 
-    #if platform.system() == 'Windows':
-        #sends mouseX and mouseY respectively
+    if process.returncode != 0: # check for no errors
+        print(f"There is an error in C++, Exit Code:  {stderr.decode()}")
+
+    return process.returncode
 
 def runPyGame():
     pygame.init()
@@ -75,16 +77,15 @@ def runPyGame():
                     moveY += -moveDis * (initialZoom - zoom)
                     newFrame = True
         if newFrame:
-            runCpp(moveX, moveY, zoom)
-            # ADD, wait for cpp to return 0 then load image to fix maybe??
-            try:
-                mandelbrot_image = pygame.image.load(ppm_file_path).convert()
-            except FileNotFoundError:
-                pass
-            newFrame = False
-            screen.blit(mandelbrot_image, (0, 0))
-
-
+            # Now python will wait for Fractal.cpp to return 0, ensuring no errors, and then load the image
+            # Movement fixed :)
+            if (runCpp(moveX, moveY, zoom) == 0):
+                try:
+                    mandelbrot_image = pygame.image.load(ppm_file_path).convert()
+                except FileNotFoundError:
+                    pass
+                newFrame = False
+                screen.blit(mandelbrot_image, (0, 0))
         pygame.display.flip()
     pygame.quit()
     os.remove("a.exe")
