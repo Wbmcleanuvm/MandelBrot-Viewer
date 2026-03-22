@@ -3,15 +3,16 @@
 #include <complex>
 #include <thread>
 #include <string>
+#include <cstdio>
 #include "combine.cpp"
 
 using namespace std;
 
 // Original mandelBrot
 std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c);
+void setColor(int r, int g, int b, FILE *f);
 
 void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height,int startX, int startY, int opFile);
-
 
 int main(int argc, char* argv[])
 //int main()
@@ -37,7 +38,7 @@ int main(int argc, char* argv[])
 }
 
 void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height, int startX, int startY, int opFile) {
-    const int maxIterations{500};
+    const int maxIterations{100};
     int width = {1000};
     int height = {1000};
     int iterations = {0};
@@ -79,27 +80,41 @@ void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int 
 
                 iterations += 1;
             }
-
-            // if iterations reach maxIterations then color pixel black, this is apart of the mandelbrot set
-            unsigned char color;
-            if (iterations == maxIterations)
-            {
-                fputc(0, f);
-                fputc(0, f);
-                fputc(0, f);
+            
+            if (iterations < maxIterations && iterations > 0) {
+                const int palette[16][3] = {
+                    {66, 30, 15},  
+                    {25, 7, 26},   
+                    {9, 1, 47},    
+                    {4, 4, 73},
+                    {0, 7, 100},   
+                    {12, 44, 138}, 
+                    {24, 82, 177},  
+                    {57, 125, 209},
+                    {134, 181, 229},
+                    {211, 236, 248},
+                    {241, 233, 191},
+                    {248, 201, 95},
+                    {255, 170, 0}, 
+                    {204, 128, 0}, 
+                    {153, 87, 0},   
+                    {106, 52, 3}
+                };
+                int i = iterations % 16;
+                setColor(palette[i][0], palette[i][1], palette[i][2], f);
             }
-            else // compute gradient of color for how long it was stable in the bounds of the mandelbrot set
-            {
-                color = (unsigned char)(255 * iterations / maxIterations);
-                fputc((color), f);      // Red
-                fputc((color), f);      // Green
-                fputc((color + 100), f);      // Blue
-            }
+            else setColor(0, 0, 0, f);
         }
     }
     fclose(f);
     cout << "finished writing" + to_string(opFile) << endl;
+}
 
+void setColor (int r, int g, int b, FILE *f) 
+{
+    fputc(r, f);
+    fputc(g, f);
+    fputc(b, f);
 }
 
 // These are innefficent and no longer needed
