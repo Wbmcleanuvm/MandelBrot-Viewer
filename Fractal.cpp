@@ -9,41 +9,40 @@
 using namespace std;
 
 // Original mandelBrot
-std::complex<double> mandelBrot(std::complex<double> z, std::complex<double> c);
 void setColor(int r, int g, int b, FILE *f);
 
-void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height,int startX, int startY, int opFile);
+void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height,int startX, int startY, int opFile , int iter);
 
 int main(int argc, char* argv[])
-//int main()
 {
     double panX = std::stod(argv[1]);
     double panY = std::stod(argv[2]);
     double zoom = std::stod(argv[3]);
+    int iterations = std::stod(argv[4]);
 
 
     //1 = TOPLEFT; 2 = TOPRIGHT; 3 = BOTLEFT; 4 = BOTRIGHT
-    thread tOne(drawMandelBrot, panX, panY,zoom,500,500,0,0,1);
-    thread tTwo(drawMandelBrot,panX,panY,zoom,500,500,500,0,2);
-    thread tThree(drawMandelBrot,panX,panY,zoom,500,500,0,500,3);
-    thread tFour(drawMandelBrot,panX,panY,zoom,500,500,500,500,4);
+    thread tOne(drawMandelBrot, panX, panY,zoom,500,500,0,0,1, iterations);
+    thread tTwo(drawMandelBrot,panX,panY,zoom,500,500,500,0,2, iterations);
+    thread tThree(drawMandelBrot,panX,panY,zoom,500,500,0,500,3, iterations);
+    thread tFour(drawMandelBrot,panX,panY,zoom,500,500,500,500,4, iterations);
     tOne.join();
     tTwo.join();
     tThree.join();
     tFour.join();
 
-    combinePPM("Thread1.ppm", "Thread2.ppm","Thread3.ppm", "Thread4.ppm");
+    combinePPM("Threads/Thread1.ppm", "Threads/Thread2.ppm","Threads/Thread3.ppm", "Threads/Thread4.ppm");
 
     return 0;
 }
 
-void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height, int startX, int startY, int opFile) {
-    const int maxIterations{100};
+void drawMandelBrot(double panX,double panY, double zoom, int wanted_width, int wanted_height, int startX, int startY, int opFile, int iter) {
+    const int maxIterations{iter}; 
     int width = {1000};
     int height = {1000};
     int iterations = {0};
 
-    string fStr  = "Thread" + to_string(opFile) + ".ppm";
+    string fStr  = "Threads/Thread" + to_string(opFile) + ".ppm";
     const char* file = fStr.c_str();
   
     FILE *f = fopen(file, "wb");
@@ -117,21 +116,3 @@ void setColor (int r, int g, int b, FILE *f)
     fputc(b, f);
 }
 
-// These are innefficent and no longer needed
-
-// complex<double> mandelBrot(std::complex<double> z, std::complex<double> c)
-// {
-//     return z * z + c;
-// }
-
-// // Another cool fractal
-// complex<double> mandelBrot2(std::complex<double> z, std::complex<double> c, FILE *f)
-// {
-//     return std::pow(z, 5) + c;
-// }
-
-// // This one doesn't work
-// std::complex<double> mandelBrot3(std::complex<double> z, std::complex<double> c, FILE *f)
-// {
-//     return z - (std::pow((z - 1.0), 3)/(3.0 * std::pow(z, 2))) + c;
-// }

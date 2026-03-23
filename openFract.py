@@ -55,33 +55,32 @@ def runPyGame(iterations):
                 if event.key == pygame.K_z:
                     initialZoom = zoom
                     zoom = abs(zoom / 1.25)
-                    print(zoom)
+                    #print(zoom)
                     newFrame = True
                 if event.key == pygame.K_x:
                     initialZoom = zoom
                     zoom = abs(zoom * 1.25)
-                    print(zoom)
+                    #print(zoom)
                     newFrame = True
                 if event.key == pygame.K_RIGHT:
-                    print("Right arrow key pressed")
+                    #print("Right arrow key pressed")
                     moveX += moveDis * (initialZoom - zoom)
-                    print(moveX)
+                    #print(moveX)
                     newFrame = True
                 if event.key == pygame.K_LEFT:
-                    print("Left arrow key pressed")
+                    #print("Left arrow key pressed")
                     moveX += -moveDis * (initialZoom - zoom)
                     newFrame = True
                 if event.key == pygame.K_UP:
-                    print("UP arrow key pressed")
+                    #print("UP arrow key pressed")
                     moveY += moveDis * (initialZoom - zoom)
                     newFrame = True
                 if event.key == pygame.K_DOWN:
-                    print("DOWN arrow key pressed")
+                    #print("DOWN arrow key pressed")
                     moveY += -moveDis * (initialZoom - zoom)
                     newFrame = True
         if newFrame:
-            # Now python will wait for Fractal.cpp to return 0, ensuring no errors, and then load the image
-            # Movement fixed :)
+            #python will wait for Fractal.cpp to return 0, ensuring no errors, and then load the image
             if (runCpp(moveX, moveY, zoom, iterations) == 0):
                 try:
                     mandelbrot_image = pygame.image.load(ppm_file_path).convert()
