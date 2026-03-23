@@ -4,7 +4,7 @@
 #include <string>
 
 struct Pixel { unsigned char r, g, b; };
-// reads ppm
+// reads ppm into a struct of pixels with their RGB Values 
 bool readPPM(const std::string& filename, int& w, int& h, std::vector<Pixel>& pixels) {
     std::ifstream f(filename, std::ios::binary);
     std::string magic;
