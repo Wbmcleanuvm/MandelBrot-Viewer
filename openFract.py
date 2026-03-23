@@ -4,9 +4,9 @@ import platform
 import subprocess
 from subprocess import Popen, PIPE, check_output
 
-def runCpp(moveX, moveY, zoom):
+def runCpp(moveX, moveY, zoom, iterations):
     # Create a.exe (Windows implementation)
-    process = Popen(f'a.exe {moveX} {moveY} {zoom}', shell=True, stdout=PIPE, stderr=PIPE)
+    process = Popen(f'a.exe {moveX} {moveY} {zoom} {iterations}', shell=True, stdout=PIPE, stderr=PIPE)
     stdout, stderr = process.communicate()  # waits for process to finish
 
     if process.returncode != 0: # check for no errors
@@ -14,8 +14,11 @@ def runCpp(moveX, moveY, zoom):
 
     return process.returncode
 
-def runPyGame():
+def runPyGame(iterations):
     pygame.init()
+    print("Welcome to MandelBrot! Use arrow Keys to move, 'Z' to zoom in and 'X' to zoom out.")
+    print(f"Displaying with {iterations} maximum iterations.")
+
     subprocess.check_output(
     "g++ -std=c++17 -O3 -march=native -ffast-math Fractal.cpp -lpthread",
     stdin=None,
@@ -33,7 +36,7 @@ def runPyGame():
     newFrame = False
     running = True
 
-    runCpp(moveX, moveY, zoom)
+    runCpp(moveX, moveY, zoom, iterations)
     ppm_file_path = os.path.join('mandelbrotOutput.ppm')
     # Load the PPM image into a Surface object
     try:
@@ -43,7 +46,7 @@ def runPyGame():
         #converts to pygame.surface object
     except pygame.error as e: 
         print(f"Error loading image: {e}")
-
+        
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -79,7 +82,7 @@ def runPyGame():
         if newFrame:
             # Now python will wait for Fractal.cpp to return 0, ensuring no errors, and then load the image
             # Movement fixed :)
-            if (runCpp(moveX, moveY, zoom) == 0):
+            if (runCpp(moveX, moveY, zoom, iterations) == 0):
                 try:
                     mandelbrot_image = pygame.image.load(ppm_file_path).convert()
                 except FileNotFoundError:
